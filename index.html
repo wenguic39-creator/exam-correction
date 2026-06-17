@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>國考一階訂正</title>
+<title>一階國考訂正</title>
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -41,29 +41,50 @@ button{cursor:pointer}
 .stat-n{font-size:1.5rem;font-weight:700;letter-spacing:-.04em}
 .stat-l{font-size:.7rem;color:var(--muted);margin-top:.1rem}
 
+/* tabs */
+.tabs{display:flex;gap:.4rem;margin-bottom:1.25rem;border-bottom:1px solid var(--border);padding-bottom:.75rem}
+.tab{padding:.5rem .9rem;border-radius:var(--rf);border:1px solid transparent;font-size:.82rem;font-weight:700;color:var(--muted);min-height:38px}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.tab:hover:not(.active){background:var(--bg);border-color:var(--border)}
+.pane{display:none}.pane.active{display:block}
+
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:1rem;margin-bottom:1rem}
 .field{margin-bottom:.75rem}
 label{display:block;font-size:.78rem;font-weight:700;margin-bottom:.35rem;color:var(--muted)}
+.required-mark{color:var(--red);margin-left:.2rem}
 select,input,textarea{width:100%;border:1px solid var(--border);border-radius:var(--rs);padding:.7rem .85rem;background:var(--bg);min-height:44px;transition:border-color .15s}
 select:focus,input:focus,textarea:focus{outline:2px solid var(--primary);outline-offset:0;border-color:transparent}
+select.error,textarea.error{border-color:var(--red)}
 textarea{min-height:72px;resize:vertical}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 
-/* 科別選擇 — 兩層 */
-.subj-picker{display:grid;gap:.4rem}
-.subj-row{display:flex;flex-wrap:wrap;gap:.35rem}
-.subj-row-label{font-size:.7rem;color:var(--faint);font-weight:700;letter-spacing:.04em;margin-top:.15rem;min-width:52px;padding-top:.4rem}
+.subj-picker{display:grid;gap:.5rem}
+.subj-group{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.subj-group-label{font-size:.68rem;color:var(--faint);font-weight:700;letter-spacing:.04em;min-width:56px}
 .subj-chip{border:1px solid var(--border);border-radius:var(--rf);padding:.35rem .7rem;font-size:.78rem;background:var(--bg);min-height:36px;transition:background .12s,border-color .12s,color .12s}
 .subj-chip:hover{background:var(--primary-hi);border-color:var(--primary)}
 .subj-chip.selected{background:var(--primary);color:#fff;border-color:var(--primary)}
+.subj-required-hint{font-size:.72rem;color:var(--red);margin-top:.3rem;display:none}
+.subj-required-hint.show{display:block}
 
 .add-btn{width:100%;padding:.85rem;background:var(--primary);color:#fff;border:none;border-radius:var(--r);font-size:1rem;font-weight:700;margin-top:.25rem;min-height:48px;transition:background .15s}
 .add-btn:hover{background:var(--primary-h)}
 
+/* section label */
 .section-label{font-size:.7rem;font-weight:700;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;margin:1.25rem 0 .5rem;display:flex;align-items:center;gap:.4rem}
 .due-badge{font-size:.7rem;font-weight:700;padding:.15rem .5rem;border-radius:var(--rf);background:var(--red-hi);color:var(--red)}
 
-.item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:.9rem 1rem;margin-bottom:.6rem}
+/* subject group header */
+.subj-header{display:flex;justify-content:space-between;align-items:center;padding:.6rem .85rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--rs);margin-bottom:.4rem;cursor:pointer;user-select:none}
+.subj-header:hover{background:var(--bg)}
+.subj-header-left{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:.88rem}
+.subj-count{font-size:.72rem;font-weight:400;color:var(--muted);background:var(--bg);border:1px solid var(--border);padding:.15rem .55rem;border-radius:var(--rf)}
+.subj-toggle{font-size:.72rem;color:var(--faint);transition:transform .2s}
+.subj-group-body{display:grid;gap:.5rem;margin-bottom:.75rem}
+.subj-group-body.collapsed{display:none}
+
+/* item */
+.item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:.9rem 1rem;transition:box-shadow .15s}
 .item-top{display:flex;justify-content:space-between;gap:.5rem;align-items:flex-start;margin-bottom:.45rem}
 .item-subject{display:inline-block;font-size:.7rem;font-weight:700;padding:.22rem .55rem;border-radius:var(--rf);background:var(--primary-hi);color:var(--primary)}
 .item-date{font-size:.7rem;color:var(--faint)}
@@ -89,7 +110,7 @@ textarea{min-height:72px;resize:vertical}
 <div class="hdr">
   <div>
     <div class="title">一階國考訂正</div>
-    <div class="sub">醫學(一)(二) — 快速記錄 → 複習 → 掌握</div>
+    <div class="sub">快速記錄 → 複習 → 掌握</div>
   </div>
   <div class="hdr-actions">
     <button class="icon-btn" id="themeBtn">深色</button>
@@ -105,57 +126,71 @@ textarea{min-height:72px;resize:vertical}
   <div class="stat"><div class="stat-n" id="sDone" style="color:var(--green)">0</div><div class="stat-l">已掌握</div></div>
 </div>
 
-<div class="card">
-  <!-- 科別選擇器 -->
-  <div class="field">
-    <label>科別（點選）</label>
-    <div class="subj-picker">
-      <div class="subj-row">
-        <span class="subj-row-label">醫學(一)</span>
-        <button type="button" class="subj-chip" data-subj="解剖學">解剖學</button>
-        <button type="button" class="subj-chip" data-subj="組織學">組織學</button>
-        <button type="button" class="subj-chip" data-subj="胚胎學">胚胎學</button>
-        <button type="button" class="subj-chip" data-subj="生理學">生理學</button>
-        <button type="button" class="subj-chip" data-subj="生物化學">生物化學</button>
-      </div>
-      <div class="subj-row">
-        <span class="subj-row-label">醫學(二)</span>
-        <button type="button" class="subj-chip" data-subj="微生物學">微生物學</button>
-        <button type="button" class="subj-chip" data-subj="免疫學">免疫學</button>
-        <button type="button" class="subj-chip" data-subj="寄生蟲學">寄生蟲學</button>
-        <button type="button" class="subj-chip" data-subj="公共衛生">公共衛生</button>
-        <button type="button" class="subj-chip" data-subj="藥理學">藥理學</button>
-        <button type="button" class="subj-chip" data-subj="病理學">病理學</button>
-      </div>
-    </div>
-    <input type="hidden" id="fSubject"/>
-  </div>
-
-  <div class="field">
-    <label for="fTopic">主題</label>
-    <input id="fTopic" placeholder="例如：TCA cycle、補體活化途徑"/>
-  </div>
-  <div class="field">
-    <label for="fReason">為什麼錯？</label>
-    <textarea id="fReason" placeholder="例如：把 Classical pathway 和 Lectin pathway 的啟動方式搞混"></textarea>
-  </div>
-  <div class="field">
-    <label for="fTakeaway">一句話記憶點</label>
-    <textarea id="fTakeaway" style="min-height:56px" placeholder="例如：Classical = IgG/IgM + C1q；Lectin = Mannose + MBL；Alternative = 自然發生"></textarea>
-  </div>
-  <button class="add-btn" id="addBtn">新增錯題</button>
+<div class="tabs">
+  <button class="tab active" data-tab="add">新增錯題</button>
+  <button class="tab" data-tab="review">今日複習</button>
+  <button class="tab" data-tab="all">所有錯題</button>
 </div>
 
-<div class="section-label" id="dueLabel">今日到期</div>
-<div id="dueList"></div>
+<!-- 新增錯題 -->
+<div class="pane active" id="pane-add">
+  <div class="card">
+    <div class="field">
+      <label>科別<span class="required-mark">*</span></label>
+      <div class="subj-picker">
+        <div class="subj-group">
+          <span class="subj-group-label">醫學(一)</span>
+          <button type="button" class="subj-chip" data-subj="解剖學">解剖學</button>
+          <button type="button" class="subj-chip" data-subj="組織學">組織學</button>
+          <button type="button" class="subj-chip" data-subj="胚胎學">胚胎學</button>
+          <button type="button" class="subj-chip" data-subj="生理學">生理學</button>
+          <button type="button" class="subj-chip" data-subj="生物化學">生物化學</button>
+        </div>
+        <div class="subj-group">
+          <span class="subj-group-label">醫學(二)</span>
+          <button type="button" class="subj-chip" data-subj="微生物學">微生物學</button>
+          <button type="button" class="subj-chip" data-subj="免疫學">免疫學</button>
+          <button type="button" class="subj-chip" data-subj="寄生蟲學">寄生蟲學</button>
+          <button type="button" class="subj-chip" data-subj="公共衛生">公共衛生</button>
+          <button type="button" class="subj-chip" data-subj="藥理學">藥理學</button>
+          <button type="button" class="subj-chip" data-subj="病理學">病理學</button>
+        </div>
+      </div>
+      <div class="subj-required-hint" id="subjHint">請先選擇科別</div>
+    </div>
+    <div class="field">
+      <label for="fTopic">主題</label>
+      <input id="fTopic" placeholder="例如：補體活化途徑、TCA cycle"/>
+    </div>
+    <div class="field">
+      <label for="fReason">錯誤原因<span class="required-mark">*</span></label>
+      <textarea id="fReason" placeholder="例如：把 Lectin pathway 的啟動物質誤記為 IgM"></textarea>
+    </div>
+    <div class="field">
+      <label for="fTakeaway">一句話記憶點<span class="required-mark">*</span></label>
+      <textarea id="fTakeaway" style="min-height:56px" placeholder="例如：看到 Mannose → 想到 MBL → Lectin pathway"></textarea>
+    </div>
+    <button class="add-btn" id="addBtn">新增錯題</button>
+  </div>
+</div>
 
-<div class="section-label">所有錯題</div>
-<div id="allList"></div>
+<!-- 今日複習 -->
+<div class="pane" id="pane-review">
+  <div class="section-label" id="dueLabel">今日到期</div>
+  <div id="dueList"></div>
+</div>
+
+<!-- 所有錯題（依科目分組） -->
+<div class="pane" id="pane-all">
+  <div id="allList"></div>
+</div>
 
 <script>
-const DB_KEY = 'ecw_stage1_v1';
+const DB_KEY = 'ecw_stage1_v2';
 let items = [];
 let selectedSubj = '';
+const SUBJECTS = ['解剖學','組織學','胚胎學','生理學','生物化學','微生物學','免疫學','寄生蟲學','公共衛生','藥理學','病理學'];
+const collapseState = {};
 
 const today = () => new Date().toISOString().slice(0,10);
 const uid = () => (Math.random()*1e17).toString(36);
@@ -163,75 +198,137 @@ const plusDays = n => { const d=new Date(); d.setDate(d.getDate()+n); return d.t
 function load(){ try{ items=JSON.parse(localStorage.getItem(DB_KEY)||'[]'); }catch{ items=[]; } }
 function save(){ localStorage.setItem(DB_KEY,JSON.stringify(items)); }
 
-// 科別 chip 選取
+// tabs
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('pane-'+btn.dataset.tab).classList.add('active');
+    if(btn.dataset.tab==='review') renderReview();
+    if(btn.dataset.tab==='all') renderAll();
+  });
+});
+
+// subject chips
 document.querySelectorAll('.subj-chip').forEach(btn=>{
   btn.addEventListener('click',()=>{
     document.querySelectorAll('.subj-chip').forEach(b=>b.classList.remove('selected'));
     btn.classList.add('selected');
     selectedSubj = btn.dataset.subj;
-    document.getElementById('fSubject').value = selectedSubj;
+    document.getElementById('subjHint').classList.remove('show');
   });
 });
 
-function render(){
+function renderStats(){
   const t = today();
-  const due = items.filter(i=>i.reviewDate<=t && i.mastery<3);
-  const done = items.filter(i=>i.mastery>=3).length;
   document.getElementById('sTotal').textContent = items.length;
-  document.getElementById('sDue').textContent = due.length;
-  document.getElementById('sDone').textContent = done;
-  document.getElementById('dueLabel').innerHTML =
-    '今日到期' + (due.length ? `<span class="due-badge">${due.length}</span>` : '');
-  renderList('dueList', due);
-  renderList('allList', [...items].sort((a,b)=>a.reviewDate.localeCompare(b.reviewDate)));
+  document.getElementById('sDue').textContent = items.filter(i=>i.reviewDate<=t&&i.mastery<3).length;
+  document.getElementById('sDone').textContent = items.filter(i=>i.mastery>=3).length;
 }
 
-function renderList(id, list){
-  const el = document.getElementById(id);
-  if(!list.length){
-    el.innerHTML = `<div class="empty">${id==='dueList'?'今天沒有到期題目 👍':'還沒有錯題，從上方新增。'}</div>`;
-    return;
-  }
-  el.innerHTML = list.map(item=>`
-    <div class="item">
-      <div class="item-top">
-        <div>
-          ${item.subject?`<span class="item-subject">${item.subject}</span> `:''}
-          <strong style="font-size:.95rem">${item.topic||'（無主題）'}</strong>
-        </div>
-        <div class="item-date">${item.reviewDate<=today()?'<span style="color:var(--red)">到期</span>':item.reviewDate}</div>
+function itemHTML(item){
+  const isDue = item.reviewDate <= today();
+  return `<div class="item">
+    <div class="item-top">
+      <div>
+        ${item.subject?`<span class="item-subject">${item.subject}</span> `:''}
+        <strong style="font-size:.95rem">${item.topic||'（無主題）'}</strong>
       </div>
-      <div class="item-reason">❌ ${item.reason}</div>
-      <div class="item-takeaway">💡 ${item.takeaway}</div>
-      <div class="item-actions">
-        <button class="btn-sm btn-red" onclick="shift('${item.id}',1)">明天再看</button>
-        <button class="btn-sm btn-yellow" onclick="shift('${item.id}',3)">3 天後</button>
-        <button class="btn-sm btn-green" onclick="master('${item.id}')">✓ 我會了</button>
-        <button class="del-btn" onclick="del('${item.id}')">刪除</button>
-      </div>
+      <div class="item-date">${isDue?'<span style="color:var(--red)">到期</span>':item.reviewDate}</div>
     </div>
-  `).join('');
+    <div class="item-reason">❌ ${item.reason}</div>
+    <div class="item-takeaway">💡 ${item.takeaway}</div>
+    <div class="item-actions">
+      <button class="btn-sm btn-red" onclick="shift('${item.id}',1)">明天再看</button>
+      <button class="btn-sm btn-yellow" onclick="shift('${item.id}',3)">3 天後</button>
+      <button class="btn-sm btn-green" onclick="master('${item.id}')">✓ 我會了</button>
+      <button class="del-btn" onclick="del('${item.id}')">刪除</button>
+    </div>
+  </div>`;
 }
 
-window.shift = (id,n)=>{ const i=items.find(x=>x.id===id); if(i){ i.reviewDate=plusDays(n); save(); render(); } };
-window.master = (id)=>{ const i=items.find(x=>x.id===id); if(i){ i.mastery=3; i.reviewDate=plusDays(14); save(); render(); } };
-window.del = (id)=>{ if(!confirm('確定刪除？')) return; items=items.filter(x=>x.id!==id); save(); render(); };
+function renderReview(){
+  const due = items.filter(i=>i.reviewDate<=today()&&i.mastery<3).sort((a,b)=>a.reviewDate.localeCompare(b.reviewDate));
+  const dueLabel = document.getElementById('dueLabel');
+  dueLabel.innerHTML = '今日到期' + (due.length?`<span class="due-badge">${due.length}</span>`:'');
+  const el = document.getElementById('dueList');
+  el.innerHTML = due.length ? due.map(itemHTML).join('') : '<div class="empty">今天沒有到期題目 👍</div>';
+}
+
+function renderAll(){
+  const el = document.getElementById('allList');
+  if(!items.length){ el.innerHTML='<div class="empty">還沒有錯題，從「新增錯題」開始。</div>'; return; }
+
+  // group by subject, preserving order
+  const grouped = {};
+  SUBJECTS.forEach(s=>{ grouped[s]=[]; });
+  grouped['其他科'] = [];
+  items.forEach(item=>{
+    const key = SUBJECTS.includes(item.subject) ? item.subject : '其他科';
+    grouped[key].push(item);
+  });
+
+  let html = '';
+  const allKeys = [...SUBJECTS, '其他科'];
+  allKeys.forEach(subj=>{
+    const list = grouped[subj];
+    if(!list.length) return;
+    if(collapseState[subj]===undefined) collapseState[subj]=false; // default expanded
+    const collapsed = collapseState[subj];
+    html += `<div>
+      <div class="subj-header" onclick="toggleGroup('${subj}')">
+        <div class="subj-header-left">
+          <span>${subj}</span>
+          <span class="subj-count">${list.length} 題</span>
+        </div>
+        <span class="subj-toggle" id="toggle-${subj}" style="transform:rotate(${collapsed?'0':'90'}deg)">▶</span>
+      </div>
+      <div class="subj-group-body${collapsed?' collapsed':''}" id="group-${subj}">
+        ${list.map(itemHTML).join('')}
+      </div>
+    </div>`;
+  });
+  el.innerHTML = html;
+}
+
+window.toggleGroup = (subj) => {
+  collapseState[subj] = !collapseState[subj];
+  const body = document.getElementById('group-'+subj);
+  const arrow = document.getElementById('toggle-'+subj);
+  if(body) body.classList.toggle('collapsed', collapseState[subj]);
+  if(arrow) arrow.style.transform = collapseState[subj]?'rotate(0deg)':'rotate(90deg)';
+};
+
+window.shift = (id,n)=>{ const i=items.find(x=>x.id===id); if(i){ i.reviewDate=plusDays(n); save(); renderStats(); renderReview(); renderAll(); } };
+window.master = (id)=>{ const i=items.find(x=>x.id===id); if(i){ i.mastery=3; i.reviewDate=plusDays(14); save(); renderStats(); renderReview(); renderAll(); } };
+window.del = (id)=>{ if(!confirm('確定刪除？')) return; items=items.filter(x=>x.id!==id); save(); renderStats(); renderReview(); renderAll(); };
 
 document.getElementById('addBtn').onclick = ()=>{
+  let valid = true;
+  if(!selectedSubj){ document.getElementById('subjHint').classList.add('show'); valid=false; }
   const reason = document.getElementById('fReason').value.trim();
   const takeaway = document.getElementById('fTakeaway').value.trim();
-  if(!reason||!takeaway){ alert('請填寫錯誤原因與一句話記憶點。'); return; }
+  if(!reason){ document.getElementById('fReason').classList.add('error'); valid=false; } else document.getElementById('fReason').classList.remove('error');
+  if(!takeaway){ document.getElementById('fTakeaway').classList.add('error'); valid=false; } else document.getElementById('fTakeaway').classList.remove('error');
+  if(!valid) return;
+
   items.unshift({
     id:uid(), subject:selectedSubj,
     topic:document.getElementById('fTopic').value.trim(),
     reason, takeaway, mastery:0, reviewDate:plusDays(3), createdAt:today()
   });
-  save(); render();
+  save(); renderStats();
   document.getElementById('fTopic').value='';
   document.getElementById('fReason').value='';
   document.getElementById('fTakeaway').value='';
   document.querySelectorAll('.subj-chip').forEach(b=>b.classList.remove('selected'));
   selectedSubj='';
+
+  // 顯示成功提示
+  const btn = document.getElementById('addBtn');
+  btn.textContent='✓ 已新增！'; btn.style.background='var(--green)';
+  setTimeout(()=>{ btn.textContent='新增錯題'; btn.style.background=''; },1500);
 };
 
 document.getElementById('exportBtn').onclick = ()=>{
@@ -243,14 +340,14 @@ document.getElementById('importBtn').onclick = ()=>document.getElementById('impo
 document.getElementById('importFile').onchange = e=>{
   const f=e.target.files[0]; if(!f) return;
   const r=new FileReader();
-  r.onload=()=>{ try{ items=JSON.parse(r.result); save(); render(); }catch{ alert('格式錯誤'); } };
+  r.onload=()=>{ try{ items=JSON.parse(r.result); save(); renderStats(); renderReview(); renderAll(); }catch{ alert('格式錯誤'); } };
   r.readAsText(f);
 };
 
 let dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
 function applyTheme(){ document.documentElement.setAttribute('data-theme',dark?'dark':'light'); document.getElementById('themeBtn').textContent=dark?'淺色':'深色'; }
 document.getElementById('themeBtn').onclick=()=>{ dark=!dark; applyTheme(); };
-applyTheme(); load(); render();
+applyTheme(); load(); renderStats();
 </script>
 </body>
 </html>
